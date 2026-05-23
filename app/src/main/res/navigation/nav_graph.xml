@@ -3,26 +3,26 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/studentListFragment">
+    app:startDestination="@id/clientListFragment">
 
     <fragment
-        android:id="@+id/studentListFragment"
-        android:name="com.example.myapplication.ui.list.StudentListFragment"
-        android:label="Список студентов">
+        android:id="@+id/clientListFragment"
+        android:name="com.example.myapplication.ui.list.ClientListFragment"
+        android:label="VPN Клиенты">
 
         <action
             android:id="@+id/action_list_to_detail"
-            app:destination="@id/studentDetailFragment"/>
+            app:destination="@id/clientDetailFragment"/>
     </fragment>
 
     <fragment
-        android:id="@+id/studentDetailFragment"
-        android:name="com.example.myapplication.ui.detail.StudentDetailFragment"
-        android:label="Карточка студента">
+        android:id="@+id/clientDetailFragment"
+        android:name="com.example.myapplication.ui.detail.ClientDetailFragment"
+        android:label="Клиент">
 
         <argument
-            android:name="studentId"
-            app:argType="integer"/>
+            android:name="username"
+            app:argType="string"/>
     </fragment>
 
 </navigation>
