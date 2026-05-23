@@ -9,20 +9,30 @@
         android:id="@+id/clientListFragment"
         android:name="com.example.myapplication.ui.list.ClientListFragment"
         android:label="VPN Клиенты">
-
-        <action
-            android:id="@+id/action_list_to_detail"
+        <action android:id="@+id/action_list_to_detail"
             app:destination="@id/clientDetailFragment"/>
+        <action android:id="@+id/action_list_to_filter"
+            app:destination="@id/filterFragment"/>
     </fragment>
 
     <fragment
         android:id="@+id/clientDetailFragment"
         android:name="com.example.myapplication.ui.detail.ClientDetailFragment"
         android:label="Клиент">
+        <argument android:name="username" app:argType="string"/>
+    </fragment>
 
-        <argument
-            android:name="username"
-            app:argType="string"/>
+    <fragment
+        android:id="@+id/filterFragment"
+        android:name="com.example.myapplication.ui.filter.FilterFragment"
+        android:label="Фильтры"/>
+
+    <fragment
+        android:id="@+id/favoritesFragment"
+        android:name="com.example.myapplication.ui.favorites.FavoritesFragment"
+        android:label="Избранное">
+        <action android:id="@+id/action_favorites_to_detail"
+            app:destination="@id/clientDetailFragment"/>
     </fragment>
 
 </navigation>

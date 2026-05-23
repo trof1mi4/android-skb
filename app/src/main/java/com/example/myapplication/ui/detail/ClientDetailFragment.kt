@@ -1,19 +1,18 @@
 package com.example.myapplication.ui.detail
 
 import android.os.Bundle
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
+import android.view.*
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.example.myapplication.R
+import com.google.android.material.floatingactionbutton.FloatingActionButton
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class ClientDetailFragment : Fragment() {
 
-    private val viewModel: ClientDetailViewModel by viewModels {
-        ClientDetailViewModelFactory()
-    }
+    private val viewModel: ClientDetailViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -23,8 +22,18 @@ class ClientDetailFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         val username = arguments?.getString("username") ?: return
+        val fab = view.findViewById<FloatingActionButton>(R.id.fabFavorite)
 
         viewModel.loadClient(username)
+
+        viewModel.isFavorite.observe(viewLifecycleOwner) { isFav ->
+            fab.setImageResource(
+                if (isFav) android.R.drawable.btn_star_big_on
+                else android.R.drawable.btn_star_big_off
+            )
+        }
+
+        fab.setOnClickListener { viewModel.toggleFavorite() }
 
         viewModel.uiState.observe(viewLifecycleOwner) { state ->
             when (state) {
@@ -39,7 +48,6 @@ class ClientDetailFragment : Fragment() {
 
                     view.findViewById<TextView>(R.id.tvAvatar).text =
                         client.username.firstOrNull()?.uppercaseChar()?.toString() ?: "?"
-
                     view.findViewById<TextView>(R.id.tvUsername).text = client.username
 
                     val tvOnline = view.findViewById<TextView>(R.id.tvOnline)
@@ -58,13 +66,11 @@ class ClientDetailFragment : Fragment() {
                     } else {
                         val nowSeconds = System.currentTimeMillis() / 1000
                         val diffSeconds = client.expiresAt - nowSeconds
-                        if (diffSeconds <= 0) {
-                            "Подписка истекла"
-                        } else {
+                        if (diffSeconds <= 0) "Подписка истекла"
+                        else {
+                            val days = diffSeconds / 86400
                             val hours = diffSeconds / 3600
-                            val days = hours / 24
-                            if (days > 0) "$days дн. ($hours ч.)"
-                            else "$hours ч."
+                            if (days > 0) "$days дн. ($hours ч.)" else "$hours ч."
                         }
                     }
                     view.findViewById<TextView>(R.id.tvExpiry).text = expiryText

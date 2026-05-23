@@ -2,10 +2,11 @@ package com.example.myapplication.data.repository
 
 import com.example.myapplication.data.api.ApiClient
 import com.example.myapplication.domain.model.Client
+import jakarta.inject.Inject
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 
-class ClientRepository {
+class ClientRepository @Inject constructor() {
 
     private val api = ApiClient.vpnApiService
 
